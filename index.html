@@ -293,6 +293,7 @@ footer .logo{color:var(--ink)}
 .curtain .cl{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:clamp(3rem,13vw,10rem);letter-spacing:-.05em;line-height:1;color:var(--bg);opacity:0;padding-inline:16px;text-align:center}
 
 /* Cursor */
+html.has-cursor,html.has-cursor *{cursor:none!important}
 .cursor{position:fixed;left:0;top:0;z-index:130;pointer-events:none}
 .cursor span{display:grid;place-items:center;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--berry);color:var(--berry-ink);font:700 .85rem var(--body);transition:width .45s var(--spring),height .45s var(--spring),margin .45s var(--spring),background .3s}
 .cursor.link span{width:58px;height:58px;margin:-29px 0 0 -29px;background:color-mix(in srgb,var(--berry) 22%,transparent)}
@@ -857,7 +858,7 @@ function splash(){
 
 /* Cursor, botões magnéticos, cards e vitrine do topo em 3D */
 let cu=null, mx=innerWidth/2, my=innerHeight/2, cx=mx, cy=my, mag=null, tilt=null, stg=null;
-if(FINE&&!RM){cu=document.createElement("div");cu.className="cursor";cu.innerHTML="<span></span>";document.body.appendChild(cu)}
+if(FINE&&!RM){cu=document.createElement("div");cu.className="cursor";cu.innerHTML="<span></span>";document.body.appendChild(cu);root.classList.add("has-cursor");document.addEventListener("mouseleave",()=>cu.style.opacity=0);document.addEventListener("mouseenter",()=>cu.style.opacity=1)}
 document.addEventListener("mousemove",e=>{
   mx=e.clientX; my=e.clientY;
   const t=e.target.closest?e.target:document.body;
