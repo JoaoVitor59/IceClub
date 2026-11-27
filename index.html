@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="IceClub: sorvete artesanal em pequenos lotes, com fruta de verdade e zero corantes. Entrega gelada e clube de assinatura.">
-<meta property="og:title" content="IceClub">
+<meta name="description" content="YagoBerries: sorvete artesanal em pequenos lotes, com fruta de verdade e zero corantes. Entrega gelada e clube de assinatura.">
+<meta property="og:title" content="YagoBerries">
 <meta property="og:description" content="Sorvete com gosto de fruta de verdade. Entrega gelada em até 2h.">
 <meta property="og:image" content="/img/acai.jpg">
 <meta name="theme-color" content="#d6245f">
 <style>body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-<title>IceClub</title>
+<title>YagoBerries</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
@@ -405,7 +405,7 @@ html.has-cursor,html.has-cursor *{cursor:none!important}
 
 <header class="top" id="top">
   <div class="wrap nav">
-    <a class="logo" href="#inicio" aria-label="IceClub, início"><i></i>IceClub</a>
+    <a class="logo" href="#inicio" aria-label="YagoBerries, início"><i></i>YagoBerries</a>
     <nav class="links" id="links">
       <a href="#sabores" data-r="sabores">Sabores</a>
       <a href="#clube" data-r="clube">Clube</a>
@@ -422,7 +422,7 @@ html.has-cursor,html.has-cursor *{cursor:none!important}
 
 <footer>
   <div class="wrap">
-    <div style="display:grid;gap:8px"><span class="logo"><i></i>IceClub</span><span>Sorvete artesanal em pequenos lotes. Fruta de verdade, zero corantes.</span></div>
+    <div style="display:grid;gap:8px"><span class="logo"><i></i>YagoBerries</span><span>Sorvete artesanal em pequenos lotes. Fruta de verdade, zero corantes.</span></div>
     <div style="display:grid;gap:6px"><b style="color:var(--ink)">Loja</b><a href="#sabores">Todos os sabores</a><a href="#clube">Assinatura</a><a href="#sobre">Nossa história</a></div>
     <div style="display:grid;gap:6px"><b style="color:var(--ink)">Atendimento</b><span>Seg a sáb, 10h às 20h</span><span>Entrega refrigerada em até 2h</span></div>
   </div>
@@ -466,8 +466,8 @@ const photo = (p, lazy=true) => `<img src="img/${p.id}.jpg" alt="Sorvete ${p.nam
 
 /* Estado */
 let cart = [];
-try{ cart = JSON.parse(localStorage.getItem("iceclub-cart")||"[]") }catch(e){ cart=[] }
-const save = () => { try{ localStorage.setItem("iceclub-cart", JSON.stringify(cart)) }catch(e){} };
+try{ cart = JSON.parse(localStorage.getItem("yagoberries-cart")||"[]") }catch(e){ cart=[] }
+const save = () => { try{ localStorage.setItem("yagoberries-cart", JSON.stringify(cart)) }catch(e){} };
 const subtotal = () => cart.reduce((s,l)=>s+l.price*l.qty,0);
 const nItems = () => cart.reduce((s,l)=>s+l.qty,0);
 
@@ -549,7 +549,7 @@ const pages = {
       <div><b>Entrega refrigerada</b><p>Caixa térmica com gelo seco. Seu pote chega firme, como saiu do freezer.</p></div>
     </div></div></section>
     <section class="block" style="padding-top:0"><div class="wrap"><div class="club-band reveal">
-      <div><span class="eyebrow">IceClub</span><h2 style="margin-top:12px">Sorvete novo todo mês, sem sair de casa.</h2><p>Assine, escolha seus sabores e receba potes exclusivos que não vão para a loja.</p><a class="btn btn-primary" style="margin-top:28px" href="#clube">Quero assinar <span class="arr">→</span></a></div>
+      <div><span class="eyebrow">Clube YagoBerries</span><h2 style="margin-top:12px">Sorvete novo todo mês, sem sair de casa.</h2><p>Assine, escolha seus sabores e receba potes exclusivos que não vão para a loja.</p><a class="btn btn-primary" style="margin-top:28px" href="#clube">Quero assinar <span class="arr">→</span></a></div>
       <div class="fan" aria-hidden="true">${["maracuja","chocolate","manga"].map(id=>`<div>${photo(P(id))}</div>`).join("")}</div>
     </div></div></section>`;
   },
@@ -581,7 +581,7 @@ const pages = {
   clube(){
     const plans=[["Mini","2 potes de 500 ml por mês",59.9,["Frete grátis","Pausa quando quiser","1 sabor exclusivo"]],["Família","4 potes de 500 ml por mês",109.9,["Tudo do Mini","2 sabores exclusivos","Brinde surpresa"],true],["Festa","2 potes de 1 L + 4 de 500 ml",189.9,["Tudo do Família","Prioridade em lançamentos","Entrega agendada"]]];
     return `<div class="wrap"><section class="block" style="padding-top:56px">
-      <div class="sec-head"><div><span class="eyebrow">Assinatura</span><h2 style="margin-top:12px">Entre para o IceClub</h2></div><p>Um pacote de sorvete por mês, com sabores que só assinantes provam. Cancele quando quiser.</p></div>
+      <div class="sec-head"><div><span class="eyebrow">Assinatura</span><h2 style="margin-top:12px">Entre para o Clube YagoBerries</h2></div><p>Um pacote de sorvete por mês, com sabores que só assinantes provam. Cancele quando quiser.</p></div>
       <div class="plans">${plans.map(([n,d,pr,f,hot])=>`<div class="plan reveal ${hot?"hot":""}">${hot?'<span class="eyebrow">Mais escolhido</span>':""}<h3>${n}</h3><p style="color:var(--muted)">${d}</p><div class="pp price">${brl(pr)}<small> /mês</small></div><ul>${f.map(x=>`<li>${x}</li>`).join("")}</ul><button class="btn ${hot?"btn-primary":"btn-ghost"}" data-plan="${n}">Assinar ${n}</button></div>`).join("")}</div>
     </section>
     <section class="block" style="padding-top:0"><div class="sec-head"><h2>Como funciona</h2></div>
@@ -590,13 +590,13 @@ const pages = {
   },
   sobre(){
     return `<div class="wrap"><section class="about">
-      <div><span class="eyebrow">Nossa história</span><h1 style="margin-top:14px">De YagoBerries a IceClub.</h1></div>
-      <div class="txt reveal"><p>Começamos como <strong>YagoBerries</strong>, fazendo sorvete de açaí e frutas vermelhas em uma cozinha pequena, para amigos e vizinhos.</p><p>A fila cresceu, os sabores também. Hoje somos o <strong>IceClub</strong>: a mesma receita artesanal, agora com assinatura mensal e entrega refrigerada.</p><p>O que não mudou: fruta de verdade, lotes pequenos e <strong>zero corantes</strong>.</p></div>
+      <div><span class="eyebrow">Nossa história</span><h1 style="margin-top:14px">Feito à mão desde a primeira colher.</h1></div>
+      <div class="txt reveal"><p>Começamos como <strong>YagoBerries</strong>, fazendo sorvete de açaí e frutas vermelhas em uma cozinha pequena, para amigos e vizinhos.</p><p>A fila cresceu, os sabores também. Hoje a <strong>YagoBerries</strong> tem loja online, clube de assinatura e entrega refrigerada, com a mesma receita artesanal.</p><p>O que não mudou: fruta de verdade, lotes pequenos e <strong>zero corantes</strong>.</p></div>
     </section>
     <section class="block" style="padding-top:0"><div class="timeline reveal">
       <div><b>O começo</b><p>Primeiros potes de açaí e morango vendidos como YagoBerries.</p></div>
       <div><b>Cardápio de 8 sabores</b><p>Entram pistache, maracujá e a linha de sorbets veganos.</p></div>
-      <div><b>Nasce o IceClub</b><p>Nova marca, loja online e o clube de assinatura.</p></div>
+      <div><b>Loja online e Clube</b><p>Entrega gelada em até 2h e o clube de assinatura YagoBerries.</p></div>
     </div></section></div>`;
   },
   checkout(){
@@ -678,7 +678,7 @@ function observe(){
 }
 window.addEventListener("scroll",()=>$("#top").classList.toggle("scrolled",scrollY>8),{passive:true});
 window.addEventListener("hashchange",route);
-$("#tick").innerHTML=Array(2).fill(["Frete grátis acima de "+brl(FREE_SHIP),"Entrega gelada em até 2h","5% off no Pix","YagoBerries agora é IceClub"].map(t=>`<span>${t}</span><span>•</span>`).join("")).join("");
+$("#tick").innerHTML=Array(2).fill(["Frete grátis acima de "+brl(FREE_SHIP),"Entrega gelada em até 2h","5% off no Pix","Clube com sabores exclusivos"].map(t=>`<span>${t}</span><span>•</span>`).join("")).join("");
 renderCart(); route();
 </script>
 
@@ -821,8 +821,8 @@ document.addEventListener("click",e=>{
 
 /* Cortina entre páginas */
 const pA=q("#curtain i:nth-child(1)"), pB=q("#curtain i:nth-child(2)"), lab=q("#curtain .cl");
-const NAMES={inicio:"IceClub",sabores:"Sabores",clube:"Clube",sobre:"Nossa história",checkout:"Sacola",pedido:"Obrigado!"};
-const label=h=>h.startsWith("sabor-")?(P(h.slice(6))?.name||"Sabores"):(NAMES[h]||"IceClub");
+const NAMES={inicio:"YagoBerries",sabores:"Sabores",clube:"Clube",sobre:"Nossa história",checkout:"Sacola",pedido:"Obrigado!"};
+const label=h=>h.startsWith("sabor-")?(P(h.slice(6))?.name||"Sabores"):(NAMES[h]||"YagoBerries");
 const cancel=()=>[pA,pB,lab,...lab.children].forEach(x=>x.getAnimations().forEach(a=>a.cancel()));
 function exit(after){
   const OUT=[{transform:"translateY(0) skewY(0)"},{transform:"translateY(-105%) skewY(-12deg)"}];
@@ -847,7 +847,7 @@ function splash(){
   setD("1.35s");
   const HOLD=[{transform:"translateY(0)"},{transform:"translateY(0)"}];
   pA.animate(HOLD,{duration:1,fill:"forwards"}); pB.animate(HOLD,{duration:1,fill:"forwards"});
-  lab.innerHTML=`<div style="white-space:nowrap">${[..."IceClub"].map(c=>`<span style="display:inline-block">${c}</span>`).join("")}</div>`;
+  lab.innerHTML=`<div style="white-space:nowrap">${[..."YagoBerries"].map(c=>`<span style="display:inline-block">${c}</span>`).join("")}</div>`;
   lab.animate([{opacity:1},{opacity:1}],{duration:1,fill:"forwards"});
   [...lab.firstChild.children].forEach((s,i)=>s.animate([
     {transform:"translateY(130%) rotate(16deg) scale(.6)",opacity:0},
