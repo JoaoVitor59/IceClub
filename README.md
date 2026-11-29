@@ -1,6 +1,6 @@
-# YagoBerries
+# IceClub
 
-Site de vendas da YagoBerries: sorvete artesanal em pequenos lotes, com fruta de verdade e zero corantes.
+Site de vendas do IceClub (antiga YagoBerries): sorvete artesanal em pequenos lotes, com fruta de verdade e zero corantes.
 
 Site estático: `index.html` + fotos em `img/` (geradas no Canva IA). Não precisa de build.
 
